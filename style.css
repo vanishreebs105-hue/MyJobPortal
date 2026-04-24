@@ -1,0 +1,42 @@
+body {
+  font-family: Arial;
+  padding: 20px;
+  background-color: #f5f7fa;
+}
+
+h1 {
+  color: #333;
+}
+
+input, select {
+  padding: 8px;
+  margin: 5px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  padding: 8px 12px;
+  margin: 5px;
+  background-color: #ffd000;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+.hidden {
+  display: none;
+}
+
+.job {
+  border: 1px solid #ddd;
+  background: white;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 6px;
+}

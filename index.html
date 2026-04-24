@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Job Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Job Portal</h1>
+
+<!-- Login -->
+<div class="auth">
+  <input type="text" id="username" placeholder="Enter Name">
+  
+  <select id="role">
+    <option value="jobseeker">Job Seeker</option>
+    <option value="employer">Employer</option>
+  </select>
+
+  <button onclick="login()">Login</button>
+</div>
+
+<hr>
+
+<!-- Employer Section -->
+<div id="employerSection" class="hidden">
+  <h2>Post a Job</h2>
+  
+  <input type="text" id="jobTitle" placeholder="Job Title">
+  <input type="text" id="jobLocation" placeholder="Location">
+  <input type="text" id="jobSalary" placeholder="Salary">
+
+  <button onclick="addJob()">Add Job</button>
+</div>
+
+<hr>
+
+<!-- Search -->
+<h2>Search Jobs</h2>
+<input type="text" id="searchInput" placeholder="Search by title">
+<button onclick="searchJobs()">Search</button>
+
+<!-- Job List -->
+<div id="jobList"></div>
+
+<hr>
+
+<!-- Applications -->
+<div id="applicationsSection" class="hidden">
+  <h2>My Applications</h2>
+  <ul id="applicationsList"></ul>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
