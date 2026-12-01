@@ -1,57 +1,1643 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>My Job Portal</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Job Portal | Find your next opportunity</title>
+
+<style>
+
+:root{
+--navy:#172d46;
+--blue:#285d91;
+--ink:#1f3042;
+--muted:#596b7d;
+--line:#dce3eb;
+--bg:#f5f7fa;
+--green:#26734f;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--ink);
+font:15px/1.55 system-ui,Arial,sans-serif;
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible{
+outline:3px solid #8cb9e6;
+outline-offset:3px;
+}
+
+h1,h2,h3,p{margin:0}
+
+.wrap{
+max-width:1190px;
+margin:auto;
+padding:0 26px;
+}
+
+.top{
+background:var(--navy);
+color:#dce7f3;
+font-size:12px;
+padding:9px 0;
+}
+
+.top .wrap{
+display:flex;
+justify-content:space-between;
+gap:10px;
+}
+
+.header{
+background:white;
+border-bottom:1px solid var(--line);
+}
+
+.nav{
+min-height:76px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:11px;
+font-size:22px;
+font-weight:800;
+letter-spacing:-.6px;
+}
+
+.logo{
+background:var(--navy);
+color:white;
+width:41px;
+height:41px;
+border-radius:8px;
+display:grid;
+place-items:center;
+}
+
+.logo svg{width:23px}
+
+.navlinks{
+display:flex;
+align-items:center;
+gap:25px;
+font-size:14px;
+font-weight:650;
+color:var(--muted);
+}
+
+.navlinks a:hover{color:var(--blue)}
+
+.btn{
+border:1px solid var(--navy);
+background:var(--navy);
+color:white;
+padding:10px 17px;
+border-radius:6px;
+font-weight:650;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:6px;
+}
+
+.btn:hover{background:#254a70}
+
+.outline{
+background:white;
+color:var(--navy);
+border-color:var(--line);
+}
+
+.outline:hover{background:#eef3f8}
+
+.hero{
+background:#e9eef4;
+border-bottom:1px solid var(--line);
+}
+
+.hero-inner{
+display:grid;
+grid-template-columns:1.4fr .8fr;
+align-items:center;
+gap:40px;
+padding-top:47px;
+padding-bottom:47px;
+}
+
+.eyebrow{
+font-size:11px;
+letter-spacing:1.7px;
+text-transform:uppercase;
+color:var(--blue);
+font-weight:800;
+}
+
+.hero h1{
+font-family:Georgia,serif;
+font-size:clamp(35px,5vw,55px);
+line-height:1.12;
+letter-spacing:-1.7px;
+font-weight:500;
+color:var(--navy);
+margin:13px 0;
+}
+
+.hero p{
+color:var(--muted);
+max-width:600px;
+}
+
+.searchbar{
+display:flex;
+gap:8px;
+background:white;
+padding:8px;
+border:1px solid var(--line);
+border-radius:8px;
+margin-top:24px;
+box-shadow:0 7px 25px #172d4609;
+}
+
+.searchbar input{
+min-width:0;
+flex:1;
+border:0;
+padding:9px;
+outline:none;
+color:var(--ink);
+}
+
+.searchbar input:focus-visible{
+outline:2px solid #8cb9e6;
+}
+
+.hero-panel{
+border:1px solid #cad6e3;
+background:#fff;
+border-radius:12px;
+padding:22px;
+box-shadow:0 14px 35px #172d4610;
+}
+
+.hero-panel h3{
+font-size:16px;
+margin-bottom:12px;
+}
+
+.mini{
+display:flex;
+gap:12px;
+align-items:center;
+padding:12px 0;
+border-top:1px solid var(--line);
+}
+
+.mini-icon{
+width:37px;
+height:37px;
+border-radius:7px;
+background:#e9f0f7;
+color:var(--blue);
+display:grid;
+place-items:center;
+font-weight:800;
+}
+
+.mini b{display:block;font-size:13px}
+.mini small{color:var(--muted)}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+border:1px solid var(--line);
+background:white;
+border-radius:8px;
+margin:24px 0 34px;
+}
+
+.stat{padding:17px 23px}
+
+.stat+.stat{
+border-left:1px solid var(--line);
+}
+
+.stat strong{
+font-size:25px;
+display:block;
+color:var(--navy);
+}
+
+.stat span{
+color:var(--muted);
+font-size:13px;
+}
+
+.section-title{
+display:flex;
+justify-content:space-between;
+align-items:end;
+gap:15px;
+margin-bottom:19px;
+}
+
+.section-title h2{
+font:500 32px Georgia,serif;
+color:var(--navy);
+}
+
+.section-title p{
+color:var(--muted);
+margin-top:5px;
+}
+
+.layout{
+display:grid;
+grid-template-columns:245px 1fr;
+gap:23px;
+align-items:start;
+}
+
+.filters,.job,.empty,.tracker{
+border:1px solid var(--line);
+background:white;
+border-radius:9px;
+}
+
+.filters{
+padding:20px;
+position:sticky;
+top:15px;
+}
+
+.filters h3{
+font-size:17px;
+margin-bottom:14px;
+}
+
+.filters label{
+display:block;
+font-size:13px;
+font-weight:700;
+margin:15px 0 6px;
+}
+
+.filters select{
+width:100%;
+padding:10px 8px;
+border:1px solid var(--line);
+border-radius:5px;
+background:white;
+color:var(--ink);
+}
+
+.filters .btn{
+width:100%;
+margin-top:20px;
+}
+
+.tabs{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin-bottom:13px;
+}
+
+.tab{
+background:white;
+border:1px solid var(--line);
+border-radius:6px;
+padding:8px 13px;
+color:var(--muted);
+font-weight:650;
+font-size:13px;
+}
+
+.tab.active{
+background:var(--navy);
+border-color:var(--navy);
+color:white;
+}
+
+.resultbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin:0 0 12px;
+color:var(--muted);
+font-size:13px;
+gap:10px;
+}
+
+.resultbar select{
+border:1px solid var(--line);
+background:white;
+padding:6px;
+border-radius:5px;
+color:var(--ink);
+}
+
+.jobs{
+display:grid;
+gap:12px;
+}
+
+.job{
+padding:19px;
+transition:box-shadow .2s;
+}
+
+.job:hover{
+box-shadow:0 8px 24px #172d460c;
+}
+
+.job-head{
+display:flex;
+align-items:center;
+gap:13px;
+}
+
+.company-logo{
+width:48px;
+height:48px;
+flex-shrink:0;
+border-radius:8px;
+background:#e8eef5;
+color:#2a5076;
+display:grid;
+place-items:center;
+font-size:18px;
+font-weight:800;
+}
+
+.job h3{
+font-size:18px;
+line-height:1.25;
+color:var(--navy);
+}
+
+.company{
+font-size:13px;
+color:var(--muted);
+margin-top:4px;
+}
+
+.save{
+margin-left:auto;
+border:1px solid var(--line);
+background:white;
+border-radius:6px;
+width:38px;
+height:38px;
+color:var(--muted);
+font-size:22px;
+flex-shrink:0;
+}
+
+.save.on{
+color:#285d91;
+background:#e8f0fa;
+}
+
+.meta{
+display:flex;
+gap:8px 17px;
+flex-wrap:wrap;
+font-size:13px;
+color:var(--muted);
+margin:14px 0 10px;
+}
+
+.job p{
+font-size:14px;
+color:#4e6071;
+}
+
+.job-bottom{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+margin-top:15px;
+flex-wrap:wrap;
+}
+
+.tags{
+display:flex;
+gap:6px;
+flex-wrap:wrap;
+}
+
+.tag{
+font-size:11px;
+padding:4px 8px;
+border-radius:4px;
+background:#edf2f7;
+color:#3e5871;
+font-weight:650;
+}
+
+.job-actions{
+display:flex;
+gap:7px;
+}
+
+.job-actions .btn{
+font-size:13px;
+padding:8px 12px;
+}
+
+.applied{
+color:var(--green);
+font-weight:700;
+font-size:13px;
+}
+
+.empty{
+padding:35px;
+text-align:center;
+color:var(--muted);
+}
+
+.tracker{
+margin:38px 0;
+padding:23px;
+}
+
+.tracker h2{
+font:500 29px Georgia,serif;
+color:var(--navy);
+}
+
+.tracker>p{
+color:var(--muted);
+margin:7px 0 15px;
+}
+
+.track-row{
+display:flex;
+align-items:center;
+gap:12px;
+border-top:1px solid var(--line);
+padding:13px 0;
+}
+
+.track-row>div{flex:1}
+.track-row small{color:var(--muted)}
+
+.track-row select{
+border:1px solid var(--line);
+border-radius:5px;
+padding:6px;
+max-width:130px;
+}
+
+.remove{
+background:white;
+border:0;
+color:#934343;
+padding:5px;
+}
+
+.footer{
+background:var(--navy);
+color:#d7e2ec;
+padding:29px 0;
+margin-top:40px;
+}
+
+.footer .wrap{
+display:flex;
+justify-content:space-between;
+gap:22px;
+flex-wrap:wrap;
+}
+
+.footer strong{
+color:white;
+font-size:18px;
+}
+
+.footer p{
+font-size:13px;
+max-width:550px;
+margin-top:6px;
+}
+
+dialog{
+border:1px solid var(--line);
+border-radius:12px;
+width:min(550px,92vw);
+max-height:85vh;
+padding:25px;
+color:var(--ink);
+}
+
+dialog::backdrop{
+background:#12253b88;
+}
+
+dialog h2{
+font-size:24px;
+color:var(--navy);
+margin-bottom:9px;
+}
+
+dialog p{
+margin:10px 0;
+color:var(--muted);
+}
+
+dialog .btn{margin-top:12px}
+
+dialog .close{
+float:right;
+border:0;
+background:transparent;
+font-size:22px;
+color:var(--muted);
+}
+
+.toast{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+background:var(--navy);
+color:white;
+padding:12px 20px;
+border-radius:7px;
+display:none;
+z-index:4;
+max-width:90%;
+}
+
+.toast.show{display:block}
+
+.notice{
+font-size:12px;
+color:var(--muted);
+margin:13px 0 25px;
+}
+
+.btn:disabled{
+opacity:.55;
+cursor:default;
+}
+
+@media(max-width:780px){
+
+.wrap{
+padding-left:16px;
+padding-right:16px;
+}
+
+.hero-inner{
+grid-template-columns:1fr;
+gap:20px;
+padding-top:30px;
+padding-bottom:30px;
+}
+
+.hero-panel{display:none}
+.layout{grid-template-columns:1fr}
+
+.filters{
+position:static;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px 12px;
+}
+
+.filters h3,.filters .btn{
+grid-column:1/-1;
+}
+
+.filters label{margin:0 0 5px}
+.filters .btn{margin-top:5px}
+.navlinks{display:none}
+.stats{margin-bottom:25px}
+.stat{padding:12px}
+.stat strong{font-size:22px}
+.stat span{font-size:11px}
+.section-title h2{font-size:27px}
+.brand{font-size:18px}
+
+.nav .btn{
+font-size:12px;
+padding:8px;
+}
+
+.top .wrap span:last-child{display:none}
+.track-row{flex-wrap:wrap}
+.job{padding:15px}
+.searchbar .btn{padding:8px 12px}
+
+}
+
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+}
+
+</style>
 </head>
 <body>
 
-<h1>Job Portal</h1>
+<div class="top">
+<div class="wrap">
 
-<!-- Login -->
-<div class="auth">
-  <input type="text" id="username" placeholder="Enter Name">
-  
-  <select id="role">
-    <option value="jobseeker">Job Seeker</option>
-    <option value="employer">Employer</option>
-  </select>
+<span>Career discovery &amp; application management</span>
 
-  <button onclick="login()">Login</button>
+<span>Interactive portfolio demonstration</span>
+
+</div>
 </div>
 
-<hr>
+<header class="header">
 
-<!-- Employer Section -->
-<div id="employerSection" class="hidden">
-  <h2>Post a Job</h2>
-  
-  <input type="text" id="jobTitle" placeholder="Job Title">
-  <input type="text" id="jobLocation" placeholder="Location">
-  <input type="text" id="jobSalary" placeholder="Salary">
+<div class="wrap nav">
 
-  <button onclick="addJob()">Add Job</button>
+<a class="brand" href="#home">
+
+<span class="logo">
+
+<svg viewBox="0 0 24 24" fill="none"
+stroke="currentColor" stroke-width="1.6">
+
+<rect x="3" y="7" width="18" height="14" rx="2"/>
+
+<path d="M8 7V4h8v3M3 12h18M10 12v3h4v-3"/>
+
+</svg>
+
+</span>
+
+My Job Portal
+
+</a>
+
+<nav class="navlinks">
+
+<a href="#home">Home</a>
+
+<a href="#opportunities" id="navJobs">Find jobs</a>
+
+<a href="#opportunities" id="navSaved">Saved jobs</a>
+
+<a href="#tracker">Applications</a>
+
+</nav>
+
+<a class="btn" href="#tracker">My applications</a>
+
 </div>
 
-<hr>
+</header>
 
-<!-- Search -->
-<h2>Search Jobs</h2>
-<input type="text" id="searchInput" placeholder="Search by title">
-<button onclick="searchJobs()">Search</button>
+<main id="home">
 
-<!-- Job List -->
-<div id="jobList"></div>
+<section class="hero">
 
-<hr>
+<div class="wrap hero-inner">
 
-<!-- Applications -->
-<div id="applicationsSection" class="hidden">
-  <h2>My Applications</h2>
-  <ul id="applicationsList"></ul>
+<div>
+
+<div class="eyebrow">
+Your career starts here
 </div>
 
-<script src="app.js"></script>
+<h1>
+Find the right opportunity.<br>
+Take the next step.
+</h1>
+
+<p>
+Explore roles, shortlist opportunities and keep
+track of your applications in one place.
+</p>
+
+<form class="searchbar" id="searchForm">
+
+<input id="query" type="search"
+aria-label="Search jobs"
+placeholder="Job title, skill or company">
+
+<button class="btn" type="submit">
+Search jobs
+</button>
+
+</form>
+
+</div>
+
+<div class="hero-panel">
+
+<h3>Your job search, organized</h3>
+
+<div class="mini">
+
+<span class="mini-icon">01</span>
+
+<div>
+<b>Discover opportunities</b>
+<small>Find roles that match your interests.</small>
+</div>
+
+</div>
+
+<div class="mini">
+
+<span class="mini-icon">02</span>
+
+<div>
+<b>Save your shortlist</b>
+<small>Keep your favourite roles together.</small>
+</div>
+
+</div>
+
+<div class="mini">
+
+<span class="mini-icon">03</span>
+
+<div>
+<b>Track your progress</b>
+<small>Manage every demo application.</small>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<div class="wrap">
+
+<section class="stats" aria-label="Portal overview">
+
+<div class="stat">
+
+<strong id="jobCount">0</strong>
+<span>Sample opportunities</span>
+
+</div>
+
+<div class="stat">
+
+<strong id="savedCount">0</strong>
+<span>Saved jobs</span>
+
+</div>
+
+<div class="stat">
+
+<strong id="appCount">0</strong>
+<span>Tracked applications</span>
+
+</div>
+
+</section>
+
+<section id="opportunities">
+
+<div class="section-title">
+
+<div>
+
+<div class="eyebrow">Explore careers</div>
+
+<h2>Latest opportunities</h2>
+
+<p>
+Browse the sample listings and discover a role that fits.
+</p>
+
+</div>
+
+</div>
+
+<div class="layout">
+
+<aside class="filters">
+
+<h3>Filter jobs</h3>
+
+<div>
+
+<label for="location">Location</label>
+
+<select id="location">
+
+<option>All locations</option>
+<option>Bengaluru</option>
+<option>Mysuru</option>
+<option>Remote</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label for="category">Category</label>
+
+<select id="category">
+
+<option>All categories</option>
+<option>Engineering</option>
+<option>Data &amp; Analytics</option>
+<option>Design</option>
+<option>Operations</option>
+
+</select>
+
+</div>
+
+<div>
+
+<label for="type">Job type</label>
+
+<select id="type">
+
+<option>All types</option>
+<option>Full-time</option>
+<option>Internship</option>
+
+</select>
+
+</div>
+
+<button class="btn outline" id="reset">
+Clear filters
+</button>
+
+</aside>
+
+<div>
+
+<div class="tabs" id="tabs">
+
+<button class="tab active" data-view="all">
+All jobs
+</button>
+
+<button class="tab" data-view="saved">
+Saved jobs
+</button>
+
+<button class="tab" data-view="applied">
+Applied jobs
+</button>
+
+</div>
+
+<div class="resultbar">
+
+<span id="resultCount" aria-live="polite"></span>
+
+<select id="sort" aria-label="Sort jobs">
+
+<option value="new">Latest first</option>
+
+<option value="salary">
+Highest stipend / pay
+</option>
+
+<option value="title">Job title A–Z</option>
+
+</select>
+
+</div>
+
+<div class="jobs" id="jobs"></div>
+
+<p class="notice">
+All employers, roles and compensation shown here
+are fictional sample data. No real job applications
+are submitted.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="tracker" id="tracker">
+
+<h2>My application tracker</h2>
+
+<p>
+Track your sample applications from submission
+to interview and outcome.
+</p>
+
+<div id="trackList"></div>
+
+</section>
+
+</div>
+
+</main>
+
+<footer class="footer">
+
+<div class="wrap">
+
+<div>
+
+<strong>My Job Portal</strong>
+
+<p>
+A browser-based career discovery and
+application management project.
+</p>
+
+</div>
+
+<div>
+
+<p>
+Portfolio demonstration · No personal data required
+</p>
+
+<p>
+© <span id="year"></span> My Job Portal
+</p>
+
+</div>
+
+</div>
+
+</footer>
+
+<dialog id="detail" aria-label="Job details">
+
+<div id="detailBody"></div>
+
+</dialog>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const jobs = [
+
+[1,
+'Associate Software Engineer',
+'Northbridge Systems',
+'Bengaluru',
+'Engineering',
+'Full-time',
+450000,
+'Java, SQL, REST APIs',
+'Build and maintain web applications alongside an engineering team.',
+'Programming fundamentals, problem solving and basic database knowledge.'
+],
+
+[2,
+'Data Analyst Intern',
+'Maple Analytics',
+'Bengaluru',
+'Data & Analytics',
+'Internship',
+18000,
+'Excel, SQL, Python',
+'Support data cleaning, reporting and business analysis.',
+'Basic statistics, spreadsheet skills and an interest in data visualization.'
+],
+
+[3,
+'Frontend Developer Intern',
+'Cedar Digital',
+'Remote',
+'Engineering',
+'Internship',
+15000,
+'HTML, CSS, JavaScript',
+'Create responsive interfaces and improve the user experience.',
+'Knowledge of HTML, CSS and JavaScript.'
+],
+
+[4,
+'IT Support Associate',
+'Oakline Services',
+'Mysuru',
+'Operations',
+'Full-time',
+320000,
+'Networking, Windows, Support',
+'Help users troubleshoot everyday technical issues.',
+'Communication skills and basic computer networking knowledge.'
+],
+
+[5,
+'Junior UI/UX Designer',
+'Studio Grove',
+'Bengaluru',
+'Design',
+'Full-time',
+420000,
+'Figma, UI, Prototyping',
+'Design accessible screens and translate ideas into prototypes.',
+'A design portfolio and familiarity with interface design.'
+],
+
+[6,
+'Business Operations Intern',
+'Westfield Works',
+'Mysuru',
+'Operations',
+'Internship',
+12000,
+'Excel, Research, Communication',
+'Assist with process documentation, reporting and daily operations.',
+'Attention to detail and good written communication.'
+],
+
+[7,
+'Junior QA Engineer',
+'Silverline Technologies',
+'Bengaluru',
+'Engineering',
+'Full-time',
+380000,
+'Testing, Selenium, Java',
+'Test web applications and document software defects.',
+'Understanding of software testing and basic programming.'
+],
+
+[8,
+'Research and Data Intern',
+'Pinecrest Insights',
+'Remote',
+'Data & Analytics',
+'Internship',
+16000,
+'Research, Excel, SQL',
+'Collect, validate and organize data for research projects.',
+'Analytical thinking and spreadsheet proficiency.'
+]
+
+].map(([id,title,company,location,category,type,pay,skills,desc,req])=>({
+id,title,company,location,category,type,pay,skills,desc,req
+}));
+
+const money = n => '₹' + n.toLocaleString('en-IN');
+
+const payText = j =>
+money(j.pay) +
+(j.type === 'Internship' ? ' / month' : ' / year');
+
+const statuses = [
+'Applied',
+'Interview',
+'Offer',
+'Not selected'
+];
+
+function load(key,fallback){
+
+try{
+
+return JSON.parse(
+localStorage.getItem(key)
+) ?? fallback;
+
+}catch{
+
+return fallback;
+
+}
+
+}
+
+let oldSaved = load('mjp-saved-v1',[]);
+
+let oldApps = load('mjp-apps-v1',{});
+
+let saved = new Set(
+
+Array.isArray(oldSaved)
+
+? oldSaved.filter(id=>
+jobs.some(j=>j.id===id)
+)
+
+: []
+
+);
+
+let apps = {};
+
+jobs.forEach(j=>{
+
+if(statuses.includes(oldApps?.[j.id])){
+
+apps[j.id] = oldApps[j.id];
+
+}
+
+});
+
+let view = 'all';
+
+let timer;
+
+function persist(){
+
+try{
+
+localStorage.setItem(
+'mjp-saved-v1',
+JSON.stringify([...saved])
+);
+
+localStorage.setItem(
+'mjp-apps-v1',
+JSON.stringify(apps)
+);
+
+}catch{}
+
+$('jobCount').textContent = jobs.length;
+
+$('savedCount').textContent = saved.size;
+
+$('appCount').textContent =
+Object.keys(apps).length;
+
+}
+
+function notify(msg){
+
+$('toast').textContent = msg;
+
+$('toast').classList.add('show');
+
+clearTimeout(timer);
+
+timer = setTimeout(()=>{
+
+$('toast').classList.remove('show');
+
+},2200);
+
+}
+
+function render(){
+
+const q = $('query').value.trim().toLowerCase();
+
+const l = $('location').value;
+
+const c = $('category').value;
+
+const t = $('type').value;
+
+let list = jobs.filter(j=>
+
+(view==='all' ||
+(view==='saved'
+? saved.has(j.id)
+: !!apps[j.id]))
+
+&&
+
+(l==='All locations' || j.location===l)
+
+&&
+
+(c==='All categories' || j.category===c)
+
+&&
+
+(t==='All types' || j.type===t)
+
+&&
+
+`${j.title} ${j.company} ${j.skills} ${j.location} ${j.category}`
+.toLowerCase().includes(q)
+
+);
+
+if($('sort').value==='salary'){
+
+list.sort((a,b)=>
+
+(b.type==='Internship' ? b.pay*12 : b.pay)
+
+-
+
+(a.type==='Internship' ? a.pay*12 : a.pay)
+
+);
+
+}
+
+if($('sort').value==='title'){
+
+list.sort((a,b)=>
+a.title.localeCompare(b.title)
+);
+
+}
+
+document.querySelectorAll('[data-view]').forEach(b=>{
+
+b.classList.toggle(
+'active',
+b.dataset.view===view
+);
+
+b.setAttribute(
+'aria-pressed',
+b.dataset.view===view
+);
+
+});
+
+$('resultCount').textContent =
+
+`${list.length} sample ${list.length===1?'role':'roles'} found`;
+
+$('jobs').innerHTML = list.length
+
+? list.map(j=>`
+
+<article class="job">
+
+<div class="job-head">
+
+<div class="company-logo">
+
+${j.company.split(' ').map(s=>s[0]).join('').slice(0,2)}
+
+</div>
+
+<div>
+
+<h3>${j.title}</h3>
+
+<div class="company">${j.company}</div>
+
+</div>
+
+<button class="save ${saved.has(j.id)?'on':''}"
+data-save="${j.id}"
+
+aria-label="${saved.has(j.id)?'Remove saved job':'Save job'}: ${j.title}"
+
+aria-pressed="${saved.has(j.id)}">
+
+${saved.has(j.id)?'★':'☆'}
+
+</button>
+
+</div>
+
+<div class="meta">
+
+<span>${j.location}</span>
+
+<span>${j.type}</span>
+
+<strong>${payText(j)}</strong>
+
+</div>
+
+<p>${j.desc}</p>
+
+<div class="job-bottom">
+
+<div class="tags">
+
+${j.skills.split(', ').map(s=>
+
+`<span class="tag">${s}</span>`
+
+).join('')}
+
+</div>
+
+<div class="job-actions">
+
+<button class="btn outline" data-detail="${j.id}">
+
+Details
+
+</button>
+
+<button class="btn" data-apply="${j.id}"
+
+${apps[j.id]?'disabled':''}>
+
+${apps[j.id]?'Tracked':'Demo apply'}
+
+</button>
+
+</div>
+
+</div>
+
+</article>
+
+`).join('')
+
+: '<div class="empty">No matching jobs. Try changing your filters or search.</div>';
+
+renderTracker();
+
+persist();
+
+}
+
+function renderTracker(){
+
+$('trackList').innerHTML =
+
+jobs.filter(j=>apps[j.id]).map(j=>`
+
+<div class="track-row">
+
+<div>
+
+<strong>${j.title}</strong>
+
+<br>
+
+<small>${j.company} · ${j.location}</small>
+
+</div>
+
+<select data-status="${j.id}"
+aria-label="Application status for ${j.title}">
+
+${statuses.map(s=>`
+
+<option ${apps[j.id]===s?'selected':''}>
+
+${s}
+
+</option>
+
+`).join('')}
+
+</select>
+
+<button class="remove" data-remove="${j.id}">
+
+Remove
+
+</button>
+
+</div>
+
+`).join('')
+
+|| '<div class="empty">No applications yet. Choose a sample job and select Demo apply.</div>';
+
+}
+
+function resetFilters(){
+
+$('query').value = '';
+
+$('location').selectedIndex = 0;
+
+$('category').selectedIndex = 0;
+
+$('type').selectedIndex = 0;
+
+$('sort').selectedIndex = 0;
+
+}
+
+function selectView(v){
+
+view = v;
+
+resetFilters();
+
+render();
+
+$('opportunities').scrollIntoView();
+
+}
+
+function openDetail(id,applying){
+
+const j = jobs.find(x=>x.id===id);
+
+if(!j) return;
+
+$('detailBody').innerHTML = `
+
+<button class="close" data-close aria-label="Close">
+
+× 
+
+</button>
+
+<div class="eyebrow">
+
+${applying?'Demo application':'Sample job details'}
+
+</div>
+
+<h2>${j.title}</h2>
+
+<strong>${j.company} · ${j.location}</strong>
+
+<p>${j.type} · ${payText(j)}</p>
+
+<h3>About the role</h3>
+
+<p>${j.desc}</p>
+
+<h3>Requirements</h3>
+
+<p>${j.req}</p>
+
+<p>Skills: ${j.skills}</p>
+
+<p>
+This is a fictional listing. Adding it creates
+a local tracking entry only.
+No employer is contacted.
+</p>
+
+<button class="btn" data-confirm="${id}"
+
+${apps[id]?'disabled':''}>
+
+${apps[id]?'Already tracked':'Add to my applications'}
+
+</button>
+
+`;
+
+$('detail').showModal();
+
+}
+
+document.addEventListener('click',e=>{
+
+const b = e.target.closest('button');
+
+if(!b) return;
+
+const d = b.dataset;
+
+if(d.view){
+
+selectView(d.view);
+
+}else if(d.save){
+
+let id = +d.save;
+
+saved.has(id)
+
+? saved.delete(id)
+
+: saved.add(id);
+
+notify(
+
+saved.has(id)
+
+? 'Job saved'
+
+: 'Job removed from saved list'
+
+);
+
+render();
+
+document.querySelector(
+`[data-save="${id}"]`
+)?.focus();
+
+}else if(d.detail || d.apply){
+
+openDetail(
++(d.detail || d.apply),
+!!d.apply
+);
+
+}else if(d.confirm){
+
+apps[+d.confirm] = 'Applied';
+
+$('detail').close();
+
+render();
+
+notify('Demo application added to your tracker');
+
+}else if('close' in d){
+
+$('detail').close();
+
+}else if(d.remove){
+
+delete apps[+d.remove];
+
+render();
+
+notify('Application removed');
+
+}
+
+});
+
+$('trackList').addEventListener('change',e=>{
+
+if(e.target.dataset.status){
+
+apps[+e.target.dataset.status] =
+e.target.value;
+
+persist();
+
+notify('Application status updated');
+
+}
+
+});
+
+$('searchForm').addEventListener('submit',e=>{
+
+e.preventDefault();
+
+view = 'all';
+
+render();
+
+$('opportunities').scrollIntoView();
+
+});
+
+$('query').addEventListener('input',()=>{
+
+view = 'all';
+
+render();
+
+});
+
+['location','category','type','sort'].forEach(id=>{
+
+$(id).addEventListener('change',render);
+
+});
+
+$('reset').addEventListener('click',()=>{
+
+resetFilters();
+
+render();
+
+});
+
+$('navJobs').addEventListener('click',()=>{
+
+selectView('all');
+
+});
+
+$('navSaved').addEventListener('click',()=>{
+
+selectView('saved');
+
+});
+
+$('year').textContent = new Date().getFullYear();
+
+render();
+
+</script>
 
 </body>
 </html>
